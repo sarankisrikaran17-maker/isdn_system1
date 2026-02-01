@@ -148,7 +148,7 @@ body {
     <a href="view_orders.php">Orders</a>
     <a href="inventory.php">Inventory</a>
     <a href="driver_dashboard.php">Driver</a>
-    <a href="driver_deliveries.php">Delivery</a>
+    <a href="track_delivery.php">Delivery</a>
     <a href="report.php">Reports</a>
     <a href="notification.php">Notifications</a>
     <a class="logout" href="logout.php">Logout</a>

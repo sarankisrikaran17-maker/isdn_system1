@@ -146,7 +146,6 @@ body {
     <a href="customer_dashboard.php">Dashboard</a>
     <a href="place_order.php">Place Order</a>
     <a href="products.php">product</a>
-    <a href="view_orders.php">My Orders</a>
     <a class="logout" href="logout.php">Logout</a>
 </div>
 

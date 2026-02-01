@@ -1,20 +1,19 @@
 <?php
 session_start();
+
+// Only Admin (1) and RDC (3) can access
 if(!isset($_SESSION['user_id']) || ($_SESSION['role_id'] != 1 && $_SESSION['role_id'] != 3)){ 
-    // Admin and RDC only
     header("Location: index.php");
     exit;
 }
 
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "isdn_db";
-
-$conn = new mysqli($host, $user, $pass, $db);
+// DB Connection
+$conn = new mysqli("localhost","root","","isdn_db");
 if ($conn->connect_error) die("Database Connection Failed: ".$conn->connect_error);
 
 $message = '';
+
+// Update inventory
 if(isset($_POST['update_inventory'])){
     $inventory_id = $_POST['inventory_id'];
     $quantity = $_POST['quantity'];
@@ -45,7 +44,6 @@ body {
     background-color: #f4f6f8;
     color: #333;
 }
-
 .main-content {
     max-width: 1000px;
     margin: 50px auto;
@@ -54,13 +52,11 @@ body {
     border-radius: 12px;
     box-shadow: 0 6px 18px rgba(0,0,0,0.1);
 }
-
 .main-content h2 {
     text-align: center;
     margin-bottom: 20px;
     color: #2c3e50;
 }
-
 .alert {
     padding: 12px;
     margin-bottom: 20px;
@@ -68,53 +64,43 @@ body {
     text-align: center;
     font-weight: bold;
 }
-
 .alert-success {
     background-color: #2ecc71;
     color: #fff;
 }
-
 .alert-error {
     background-color: #e74c3c;
     color: #fff;
 }
-
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
 }
-
 table th, table td {
     padding: 12px;
     border: 1px solid #ddd;
     text-align: center;
 }
-
 table th {
     background-color: #2980b9;
     color: #fff;
 }
-
 table tr:nth-child(even) {
     background-color: #f9f9f9;
 }
-
 table tr:hover {
     background-color: #f1f1f1;
 }
-
 table form {
     margin: 0;
 }
-
 table input[type="number"] {
     width: 80px;
     padding: 5px;
     border-radius: 5px;
     border: 1px solid #ccc;
 }
-
 table button {
     padding: 6px 12px;
     border: none;
@@ -124,11 +110,9 @@ table button {
     cursor: pointer;
     transition: 0.2s;
 }
-
 table button:hover {
     background-color: #2980b9;
 }
-
 /* Responsive */
 @media (max-width: 768px) {
     .main-content {
